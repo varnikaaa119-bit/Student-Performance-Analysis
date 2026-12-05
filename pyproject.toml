@@ -1,0 +1,14 @@
+
+[project]
+name = "studentperformanceproject"
+version = "0.1.0"
+description = "Predict Student Performance using ML"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
+    "flask",
+]
