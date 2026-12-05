@@ -6,7 +6,7 @@ This project explores mathematics, reading, and writing scores for students and 
 
 Saved notebook outputs report mean scores of 66.089 in mathematics, 69.169 in reading, and 68.054 in writing. They also report no missing values and no duplicate rows. Visual notes describe broadly similar distributions by gender, higher average-score distributions for the standard-lunch group, and a positive association between parental education and average scores.
 
-**Reproducibility warning:** the CSV committed at `src/Data/data.csv` is zero bytes. Numeric results in this report are taken from saved notebook outputs and have not been recomputed from the currently committed CSV.
+**Reproducibility status:** the source dataset has been restored at `src/Data/data.csv` (1,000 rows × 8 columns). Its math, reading, and writing means match the saved notebook statistics. The notebook has been updated to load this file with repository-relative paths; rerun all cells to regenerate fresh outputs.
 
 ## 2. Objectives
 
@@ -42,7 +42,7 @@ There are five categorical columns and three numerical columns.
 | Missing values | 0 |
 | Duplicate rows | 0 |
 
-These values describe the dataset used in the notebook's last saved execution. They must be rechecked after restoring the source CSV.
+These values were cross-checked against the restored 1,000-row CSV.
 
 ## 5. Feature engineering
 
@@ -68,7 +68,7 @@ Saved output from `df.describe()`:
 | 75th percentile | 77 | 79 | 79 |
 | Maximum | 100 | 100 | 100 |
 
-Reading has the highest mean, followed by writing and mathematics. The minimum mathematics score of zero should be checked against the original record when the CSV is restored.
+Reading has the highest mean, followed by writing and mathematics. The minimum mathematics score of zero is present in the restored source dataset.
 
 ## 7. Specific score observations
 
@@ -102,8 +102,8 @@ The GitHub repository was inspected. The existing README contained only a projec
 |---|---|
 | README | Incomplete and not aligned with the EDA work; replacement documentation prepared |
 | Notebook | Present with executed analysis outputs |
-| CSV | Present by name but empty (0 bytes) |
-| Data path | Hard-coded local Windows path; not portable |
+| CSV | Restored; 1,000 rows × 8 columns |
+| Data path | Repository-relative path detection; portable across common notebook working directories |
 | Three-panel visualizations | Figure initialized as 1×2, while code adds 1×3 subplot positions |
 
 ### Consistency checks
@@ -118,7 +118,7 @@ The GitHub repository was inspected. The existing README contained only a projec
 
 ## 10. Recommendations
 
-1. Restore the original CSV to `src/Data/data.csv` and ensure it is non-empty.
+1. Run all notebook cells to regenerate outputs from the restored CSV.
 2. Replace the absolute local path with a repository-relative path.
 3. Restart the notebook kernel, run all cells, and save fresh outputs.
 4. Correct the three-panel plots to initialize a 1×3 figure.
@@ -130,4 +130,4 @@ The GitHub repository was inspected. The existing README contained only a projec
 
 The saved analysis shows the highest mean in reading and the lowest in mathematics. It also records descriptive patterns associated with lunch category and parental education, while gender distributions appear broadly similar. These findings provide a useful starting point for further analysis.
 
-The main outstanding issue is that the source CSV in GitHub is empty. Restore the dataset and rerun the notebook before treating these results as independently reproducible.
+The dataset is now committed and the notebook path is portable. The notebook outputs were cleared during the fix; rerun all cells to regenerate the charts and saved outputs.
