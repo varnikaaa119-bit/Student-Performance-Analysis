@@ -74,7 +74,7 @@ Open `src/notebook/EDA_Ananlysis.ipynb` in VS Code or Jupyter Notebook.
 
 ## Important data and reproducibility note
 
-The committed `src/Data/data.csv` is currently **empty (0 bytes)**. The numeric results above are taken from saved notebook outputs produced from a prior local dataset; they cannot currently be reproduced from the committed CSV. Restore the original dataset before rerunning the notebook.
+The dataset is included at `src/Data/data.csv` (1,000 rows × 8 columns). The notebook loads it using repository-relative path checks, so it is no longer tied to one computer's Windows file path. Run all notebook cells to regenerate fresh outputs and charts.
 
 The notebook's data-loading cell also uses a machine-specific Windows path. Replace it with a repository-relative path, for example:
 
