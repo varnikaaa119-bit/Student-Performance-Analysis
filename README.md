@@ -1,16 +1,33 @@
 # Student Performance Analysis
 
-Exploratory data analysis of student performance in mathematics, reading, and writing.
+A data analysis and machine learning project that explores student assessment results and predicts mathematics scores using demographic, learning-related, reading, and writing features.
+
+## Project overview
+
+This repository contains an end-to-end workflow:
+1. Dataset inspection and data-quality checks.
+2. Exploratory data analysis (EDA) and visualizations.
+3. Feature creation for total and average subject scores.
+4. Regression modelling with Linear Regression and Random Forest.
+5. Model evaluation using MAE, MSE, RMSE, and R².
+6. A consolidated report notebook with reproducible analysis and findings.
 
 ## Dataset
 
-The executed notebook records 1,000 rows and 8 original columns.
+The included CSV contains **1,000 records and 8 original columns**.
 
-**Categorical features:** `gender`, `race_ethnicity`, `parental_level_of_education`, `lunch`, `test_preparation_course`.
+| Column | Type | Description |
+|---|---|---|
+| `gender` | Categorical | Student gender category |
+| `race_ethnicity` | Categorical | Student group category |
+| `parental_level_of_education` | Categorical | Parent/guardian education category |
+| `lunch` | Categorical | Standard or free/reduced lunch category |
+| `test_preparation_course` | Categorical | Completed or none |
+| `math_score` | Numerical | Mathematics assessment score |
+| `reading_score` | Numerical | Reading assessment score |
+| `writing_score` | Numerical | Writing assessment score |
 
-**Numerical features:** `math_score`, `reading_score`, `writing_score`.
-
-The notebook derives:
+The EDA creates two derived columns:
 - `total_score`: sum of the three subject scores.
 - `average_score`: mean of the three subject scores, rounded to two decimal places.
 
@@ -19,79 +36,127 @@ The notebook derives:
 ```text
 Student-Performance-Analysis/
 ├── src/
-│   ├── Data/data.csv
-│   └── notebook/EDA_Ananlysis.ipynb
+│   ├── Data/
+│   │   └── data.csv
+│   └── notebook/
+│       ├── EDA_Ananlysis.ipynb
+│       ├── Model.ipynb
+│       ├── Student_Performance_Report.ipynb
+│       └── Report.txt
 ├── README.md
 ├── REPORT.md
 ├── requirements.txt
-└── pyproject.toml
+├── pyproject.toml
+├── uv.lock
+└── .gitignore
 ```
 
-## Analysis workflow
+## Notebooks
 
-1. Load and inspect the dataset.
-2. Check shape, data types, missing values, and duplicates.
-3. Calculate descriptive statistics for subject scores.
-4. Engineer total and average scores.
-5. Count perfect and very low reading scores.
-6. Visualize average-score distributions overall and by gender, lunch category, and parental education.
+| Notebook | Purpose |
+|---|---|
+| [EDA_Ananlysis.ipynb](src/notebook/EDA_Ananlysis.ipynb) | Data understanding, cleaning checks, feature engineering, distributions, and EDA visualizations |
+| [Model.ipynb](src/notebook/Model.ipynb) | Preprocessing, train/test split, regression models, metrics, and actual-versus-predicted analysis |
+| [Student_Performance_Report.ipynb](src/notebook/Student_Performance_Report.ipynb) | Consolidated, reproducible project report combining EDA and machine learning |
 
-## Findings in saved notebook outputs
+The text report and detailed repository review are available in [Report.txt](src/notebook/Report.txt) and [REPORT.md](REPORT.md).
 
-- 1,000 rows and 8 original columns.
-- 0 missing values and 0 duplicate rows reported.
-- Mean mathematics score: **66.089**.
-- Mean reading score: **69.169**.
-- Mean writing score: **68.054**.
-- 17 students recorded a reading score of 100; 1 student scored 20 or below.
-- The notebook describes broadly similar average-score distributions by gender.
-- It observes higher average-score distributions in the standard-lunch group and a positive association with parental education. These are descriptive associations, not causal findings.
+## Key findings recorded during EDA
 
-See [REPORT.md](REPORT.md) for the detailed report and repository verification.
+- Female students represent approximately **51.8%** and male students **48.2%** of the dataset; the gender distribution is nearly balanced.
+- The mean scores recorded in the dataset are **66.089** for mathematics, **69.169** for reading, and **68.054** for writing.
+- Mathematics scores have a skewness of approximately **-0.2789**, indicating a slight negative (left) skew.
+- The EDA visual comparison shows higher average-score distributions in the standard-lunch group than in the free/reduced-lunch group.
+- The EDA notes a positive association between parental education category and average score.
 
-## Setup
+These are descriptive observations from this dataset. They do not establish that demographic or socioeconomic categories cause differences in academic performance.
 
-Python 3.10 or later is recommended.
+## Machine learning
+
+**Prediction target:** `math_score`
+
+**Input features:** `gender`, `race_ethnicity`, `parental_level_of_education`, `lunch`, `test_preparation_course`, `reading_score`, and `writing_score`.
+
+The modelling workflow uses:
+- Median imputation for numerical inputs.
+- Most-frequent imputation and one-hot encoding for categorical inputs.
+- Scikit-learn pipelines to keep preprocessing within the training workflow.
+- An 80/20 train-test split with `random_state=42`.
+
+### Recorded model comparison
+
+The following values are from the currently recorded execution of `Model.ipynb`. Rerunning the notebook may produce updated values if the code or environment changes.
+
+| Model | MAE ↓ | MSE ↓ | RMSE ↓ | R² ↑ |
+|---|---:|---:|---:|---:|
+| Linear Regression | 4.2148 | 29.0952 | 5.3940 | 0.8804 |
+| Random Forest | 4.6390 | 35.6402 | 5.9699 | 0.8535 |
+
+Linear Regression performed better on all four recorded metrics. The R² value of 0.8804 means the model explains about 88.04% of the variation in mathematics scores on this test split; it does **not** mean that every prediction is 88.04% accurate.
+
+## Getting started
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/varnikaaa119-bit/Student-Performance-Analysis.git
 cd Student-Performance-Analysis
-python -m venv .venv
 ```
 
-Activate the environment:
+### 2. Create and activate a virtual environment
 
-- Windows PowerShell: `.\.venv\Scripts\Activate.ps1`
-- macOS/Linux: `source .venv/bin/activate`
+**Windows PowerShell**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-Install dependencies:
+**macOS/Linux**
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Open `src/notebook/EDA_Ananlysis.ipynb` in VS Code or Jupyter Notebook.
+### 4. Open the notebooks
 
-## Important data and reproducibility note
+Open the repository folder in VS Code, select the virtual environment as the Jupyter kernel, and open a notebook under `src/notebook/`.
 
-The dataset is included at `src/Data/data.csv` (1,000 rows × 8 columns). The notebook loads it using repository-relative path checks, so it is no longer tied to one computer's Windows file path. Run all notebook cells to regenerate fresh outputs and charts.
+Run the notebook cells from top to bottom. The notebooks use a repository-relative dataset lookup rather than depending on a particular user's computer path.
 
-The notebook's data-loading cell also uses a machine-specific Windows path. Replace it with a repository-relative path, for example:
+## Evaluation metrics
 
-```python
-from pathlib import Path
-import pandas as pd
+- **MAE:** average absolute prediction error; lower is better.
+- **MSE:** average squared prediction error; lower is better.
+- **RMSE:** square root of MSE, in the target score's units; lower is better.
+- **R²:** proportion of target variance explained on the evaluation data; higher is generally better.
 
-data_path = Path("src") / "Data" / "data.csv"
-df = pd.read_csv(data_path)
-```
+## Limitations and responsible interpretation
 
-The three-panel lunch and parental-education visualizations should initialize a 1×3 layout rather than a 1×2 layout. See the report's verification section.
+- The analysis uses one dataset containing 1,000 records.
+- Observational patterns are associations, not causal conclusions.
+- Model performance depends on the selected features, train/test split, and dataset.
+- Reading and writing scores are used as predictors of mathematics score; this is a prediction exercise, not evidence that those scores cause mathematics performance.
+- The model should not be used as the sole basis for decisions about individual students.
 
-## Dependencies
+## Future improvements
 
-pandas, NumPy, Matplotlib, Seaborn, and IPykernel (listed in `requirements.txt`).
+- Add grouped statistical summaries and confidence intervals to support visual comparisons.
+- Investigate test-preparation outcomes with explicit group comparisons.
+- Add cross-validation and residual/error analysis.
+- Track model versions and reproducibility settings.
+- Add automated notebook or data-validation checks.
+
+## Technologies
+
+Python · Pandas · NumPy · Matplotlib · Seaborn · Scikit-learn · Jupyter Notebook
 
 ## License
 
-No license is currently specified.
+No license has been selected for this repository yet. Unless a license is added, the repository remains subject to the default copyright rules.
