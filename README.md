@@ -39,7 +39,7 @@ Student-Performance-Analysis/
 │   ├── Data/
 │   │   └── data.csv
 │   └── notebook/
-│       ├── EDA_Ananlysis.ipynb
+│       ├── EDA_Analysis.ipynb
 │       ├── Model.ipynb
 │       ├── Student_Performance_Report.ipynb
 │       └── Report.txt
@@ -55,7 +55,7 @@ Student-Performance-Analysis/
 
 | Notebook | Purpose |
 |---|---|
-| [EDA_Ananlysis.ipynb](src/notebook/EDA_Ananlysis.ipynb) | Data understanding, cleaning checks, feature engineering, distributions, and EDA visualizations |
+| [EDA_Analysis.ipynb](src/notebook/EDA_Analysis.ipynb) | Data understanding, cleaning checks, feature engineering, distributions, and EDA visualizations |
 | [Model.ipynb](src/notebook/Model.ipynb) | Preprocessing, train/test split, regression models, metrics, and actual-versus-predicted analysis |
 | [Student_Performance_Report.ipynb](src/notebook/Student_Performance_Report.ipynb) | Consolidated, reproducible project report combining EDA and machine learning |
 
