@@ -6,24 +6,24 @@ This project explores student demographic and academic information, analyzes mat
 
 The source dataset contains **1,000 records and 8 original columns**. The EDA records no missing values and no duplicate rows. Mean scores are 66.089 in mathematics, 69.169 in reading, and 68.054 in writing.
 
-The recorded model comparison favors **Linear Regression** over Random Forest on MAE, MSE, RMSE, and R² for the current 80/20 train-test split (\`random_state=42\`).
+The recorded model comparison favors **Linear Regression** over Random Forest on MAE, MSE, RMSE, and R² for the current 80/20 train-test split (`random_state=42`).
 
 ## 2. Dataset
 
-The dataset is stored at \`src/Data/data.csv\`.
+The dataset is stored at `src/Data/data.csv`.
 
 | Column | Type | Description |
 |---|---|---|
-| \`gender\` | Categorical | Student gender category |
-| \`race_ethnicity\` | Categorical | Student group category |
-| \`parental_level_of_education\` | Categorical | Parent/guardian education category |
-| \`lunch\` | Categorical | Standard or free/reduced |
-| \`test_preparation_course\` | Categorical | Completed or none |
-| \`math_score\` | Numerical | Mathematics score |
-| \`reading_score\` | Numerical | Reading score |
-| \`writing_score\` | Numerical | Writing score |
+| `gender` | Categorical | Student gender category |
+| `race_ethnicity` | Categorical | Student group category |
+| `parental_level_of_education` | Categorical | Parent/guardian education category |
+| `lunch` | Categorical | Standard or free/reduced |
+| `test_preparation_course` | Categorical | Completed or none |
+| `math_score` | Numerical | Mathematics score |
+| `reading_score` | Numerical | Reading score |
+| `writing_score` | Numerical | Writing score |
 
-The EDA creates \`total_score\` and \`average_score\` from the three subject scores.
+The EDA creates `total_score` and `average_score` from the three subject scores.
 
 ## 3. Data quality and descriptive statistics
 
@@ -55,18 +55,18 @@ These are descriptive observations from this dataset. They do not establish caus
 
 ## 5. Machine learning methodology
 
-**Target:** \`math_score\`
+**Target:** `math_score`
 
-**Predictors:** \`gender\`, \`race_ethnicity\`, \`parental_level_of_education\`, \`lunch\`, \`test_preparation_course\`, \`reading_score\`, and \`writing_score\`.
+**Predictors:** `gender`, `race_ethnicity`, `parental_level_of_education`, `lunch`, `test_preparation_course`, `reading_score`, and `writing_score`.
 
 The modelling pipeline uses:
 - Median imputation for numerical features.
 - Most-frequent imputation for categorical features.
 - One-hot encoding for categorical features.
-- An 80/20 train-test split with \`random_state=42\`.
+- An 80/20 train-test split with `random_state=42`.
 - Scikit-learn pipelines to keep preprocessing within the model workflow.
 
-The derived \`total_score\` and \`average_score\` columns are not used as predictors because they include the target \`math_score\`, which would cause target leakage.
+The derived `total_score` and `average_score` columns are not used as predictors because they include the target `math_score`, which would cause target leakage.
 
 ## 6. Recorded model comparison
 
@@ -83,26 +83,26 @@ The Model notebook's actual-versus-predicted chart now selects the estimator wit
 
 | Item | Current status |
 |---|---|
-| Dataset CSV | Present at \`src/Data/data.csv\` |
-| EDA notebook | Present as \`src/notebook/EDA_Analysis.ipynb\` |
-| Model notebook | Present as \`src/notebook/Model.ipynb\` |
-| Consolidated report notebook | Added as \`src/notebook/Student_Performance_Report.ipynb\` |
-| Text report | Present as \`src/notebook/Report.txt\` |
+| Dataset CSV | Present at `src/Data/data.csv` |
+| EDA notebook | Present as `src/notebook/EDA_Analysis.ipynb` |
+| Model notebook | Present as `src/notebook/Model.ipynb` |
+| Consolidated report notebook | Added as `src/notebook/Student_Performance_Report.ipynb` |
+| Text report | Present as `src/notebook/Report.txt` |
 | README | Rewritten to document EDA and machine learning |
 | Dataset paths | Updated to repository-relative lookup in all three notebooks |
 | Model visualization | Updated to plot predictions from the best-scoring model |
-| Project dependencies | \`pyproject.toml\` aligned with notebook dependencies |
+| Project dependencies | `pyproject.toml` aligned with notebook dependencies |
 | Git ignore rules | Expanded for Python and Jupyter-generated files |
 
 The notebook files were checked for valid Jupyter JSON structure after upload. The consolidated report notebook contains 31 cells (18 Markdown and 13 code cells).
 
 ## 8. Remaining maintenance items
 
-- \`uv.lock\` is currently an empty file. Regenerate it locally with \`uv lock\` after confirming the project environment, then commit the generated lockfile.
-- \`.python-version\` is currently empty. Either populate it with the Python version selected for the project or remove the empty file.
+- `uv.lock` is currently an empty file. Regenerate it locally with `uv lock` after confirming the project environment, then commit the generated lockfile.
+- `.python-version` is currently empty. Either populate it with the Python version selected for the project or remove the empty file.
 - No push-triggered GitHub Actions workflow runs were found for the latest commit. Consider adding automated checks after the project is reproducible locally.
-- No \`LICENSE\` file is present. Add one only after choosing the license terms you want.
-- The local \`src/StudentPerformanceProject\` folder shown in the VS Code screenshot was not found as a tracked repository path. Its contents cannot be verified from GitHub.
+- No `LICENSE` file is present. Add one only after choosing the license terms you want.
+- The local `src/StudentPerformanceProject` folder shown in the VS Code screenshot was not found as a tracked repository path. Its contents cannot be verified from GitHub.
 
 ## 9. Recommendations
 
