@@ -1,8 +1,7 @@
-
 [project]
-name = "studentperformanceproject"
+name = "student-performance-analysis"
 version = "0.1.0"
-description = "Predict Student Performance using ML"
+description = "Exploratory data analysis and machine learning for student academic performance"
 requires-python = ">=3.10"
 dependencies = [
     "pandas",
@@ -10,5 +9,5 @@ dependencies = [
     "scikit-learn",
     "matplotlib",
     "seaborn",
-    "flask",
+    "ipykernel",
 ]
