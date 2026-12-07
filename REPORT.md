@@ -1,133 +1,117 @@
-# Student Performance Analysis Report
+# Student Performance Analysis — Repository Report
 
 ## 1. Executive summary
 
-This project explores mathematics, reading, and writing scores for students and examines score distributions across gender, lunch category, and parental education. The executed notebook records 1,000 observations and 8 original columns.
+This project explores student demographic and academic information, analyzes mathematics, reading, and writing assessment scores, and compares two regression models for predicting mathematics scores.
 
-Saved notebook outputs report mean scores of 66.089 in mathematics, 69.169 in reading, and 68.054 in writing. They also report no missing values and no duplicate rows. Visual notes describe broadly similar distributions by gender, higher average-score distributions for the standard-lunch group, and a positive association between parental education and average scores.
+The source dataset contains **1,000 records and 8 original columns**. The EDA records no missing values and no duplicate rows. Mean scores are 66.089 in mathematics, 69.169 in reading, and 68.054 in writing.
 
-**Reproducibility status:** the source dataset has been restored at `src/Data/data.csv` (1,000 rows × 8 columns). Its math, reading, and writing means match the saved notebook statistics. The notebook has been updated to load this file with repository-relative paths; rerun all cells to regenerate fresh outputs.
+The recorded model comparison favors **Linear Regression** over Random Forest on MAE, MSE, RMSE, and R² for the current 80/20 train-test split (\`random_state=42\`).
 
-## 2. Objectives
+## 2. Dataset
 
-- Inspect dataset structure and quality.
-- Summarize performance in three subjects.
-- Calculate total and average scores.
-- Explore average-score distributions across selected categories.
-- Review the existing project documentation and analysis for accuracy and reproducibility.
+The dataset is stored at \`src/Data/data.csv\`.
 
-## 3. Dataset
-
-The executed notebook records **1,000 rows and 8 columns**.
-
-| Column | Type | Meaning |
+| Column | Type | Description |
 |---|---|---|
-| gender | Categorical | Student gender category |
-| race_ethnicity | Categorical | Group category |
-| parental_level_of_education | Categorical | Parent/guardian education category |
-| lunch | Categorical | Standard or free/reduced |
-| test_preparation_course | Categorical | Completed or none |
-| math_score | Numeric | Mathematics score |
-| reading_score | Numeric | Reading score |
-| writing_score | Numeric | Writing score |
+| \`gender\` | Categorical | Student gender category |
+| \`race_ethnicity\` | Categorical | Student group category |
+| \`parental_level_of_education\` | Categorical | Parent/guardian education category |
+| \`lunch\` | Categorical | Standard or free/reduced |
+| \`test_preparation_course\` | Categorical | Completed or none |
+| \`math_score\` | Numerical | Mathematics score |
+| \`reading_score\` | Numerical | Reading score |
+| \`writing_score\` | Numerical | Writing score |
 
-There are five categorical columns and three numerical columns.
+The EDA creates \`total_score\` and \`average_score\` from the three subject scores.
 
-## 4. Data quality
+## 3. Data quality and descriptive statistics
 
-| Check | Saved notebook result |
+| Check | Recorded result |
 |---|---:|
-| Rows | 1,000 |
+| Records | 1,000 |
 | Original columns | 8 |
 | Missing values | 0 |
 | Duplicate rows | 0 |
 
-These values were cross-checked against the restored 1,000-row CSV.
-
-## 5. Feature engineering
-
-The notebook creates:
-
-- `total_score = math_score + reading_score + writing_score`
-- `average_score = total_score / 3`, rounded to two decimal places.
-
-For example, scores of 72, 72, and 74 produce a total of 218 and an average of 72.67. The average remains on the original 0–100 scale.
-
-## 6. Subject-score descriptive statistics
-
-Saved output from `df.describe()`:
-
 | Statistic | Mathematics | Reading | Writing |
 |---|---:|---:|---:|
-| Count | 1,000 | 1,000 | 1,000 |
 | Mean | 66.089 | 69.169 | 68.054 |
 | Standard deviation | 15.163 | 14.600 | 15.196 |
 | Minimum | 0 | 17 | 10 |
-| 25th percentile | 57 | 59 | 57.75 |
 | Median | 66 | 70 | 69 |
-| 75th percentile | 77 | 79 | 79 |
 | Maximum | 100 | 100 | 100 |
 
-Reading has the highest mean, followed by writing and mathematics. The minimum mathematics score of zero is present in the restored source dataset.
+Reading has the highest mean score, followed by writing and mathematics. The math-score skewness recorded in EDA is approximately **-0.2789**, indicating a slight negative (left) skew.
 
-## 7. Specific score observations
+## 4. Exploratory findings
 
-The notebook's saved outputs report:
-- **17 students** with a reading score of 100.
-- **1 student** with a reading score less than or equal to 20.
+- Female students represent approximately 51.8% of the dataset and male students 48.2%; the gender distribution is nearly balanced.
+- The EDA visual comparison shows higher average-score distributions in the standard-lunch group than in the free/reduced-lunch group.
+- The EDA describes a positive association between parental education category and average score.
+- Gender-based average-score distributions are described as broadly similar.
 
-## 8. Exploratory findings
+These are descriptive observations from this dataset. They do not establish causal relationships and should not be generalized to all students.
 
-### Average score and gender
+## 5. Machine learning methodology
 
-The notebook describes average scores as approximately bell-shaped, with many students around the 60–80 range. It describes male and female distributions as broadly similar, with a somewhat greater female concentration in the 70–80 range. No numerical group means or significance tests are included, so this remains a visual interpretation.
+**Target:** \`math_score\`
 
-### Lunch category
+**Predictors:** \`gender\`, \`race_ethnicity\`, \`parental_level_of_education\`, \`lunch\`, \`test_preparation_course\`, \`reading_score\`, and \`writing_score\`.
 
-The notebook observes that students in the standard-lunch category generally have higher average-score distributions than students in the free/reduced-lunch category. It notes a similar pattern within both gender subsets. This is an association only; it does not demonstrate that lunch category causes differences in academic performance.
+The modelling pipeline uses:
+- Median imputation for numerical features.
+- Most-frequent imputation for categorical features.
+- One-hot encoding for categorical features.
+- An 80/20 train-test split with \`random_state=42\`.
+- Scikit-learn pipelines to keep preprocessing within the model workflow.
 
-### Parental education
+The derived \`total_score\` and \`average_score\` columns are not used as predictors because they include the target \`math_score\`, which would cause target leakage.
 
-The notebook describes a positive association between parental education level and average academic scores. This is observational and should not be interpreted as causation. Grouped numerical summaries would strengthen the comparison.
+## 6. Recorded model comparison
 
-### Test preparation
+| Model | MAE | MSE | RMSE | R² |
+|---|---:|---:|---:|---:|
+| Linear Regression | 4.2148 | 29.0952 | 5.3940 | 0.8804 |
+| Random Forest | 4.6390 | 35.6402 | 5.9699 | 0.8535 |
 
-The dataset includes `test_preparation_course`, but the saved notebook does not show a score comparison for completed versus non-completed preparation. This is a recommended next analysis.
+Linear Regression has lower MAE, MSE, and RMSE, and a higher R² score in the recorded run. Its R² of 0.8804 indicates that it explains approximately 88.04% of the variation in math scores on this test split. It does not mean that each prediction is 88.04% accurate.
 
-## 9. Existing project review and verification
+The Model notebook's actual-versus-predicted chart now selects the estimator with the highest test R² rather than always plotting Random Forest.
 
-The GitHub repository was inspected. The existing README contained only a project title and a one-line prediction description, which did not adequately describe the EDA notebook. The notebook is present and contains saved outputs for data shape, types, null checks, duplicate checks, descriptive statistics, feature engineering, score counts, and visual interpretations.
+## 7. Repository audit and fixes
 
-| Review item | Result |
+| Item | Current status |
 |---|---|
-| README | Incomplete and not aligned with the EDA work; replacement documentation prepared |
-| Notebook | Present with executed analysis outputs |
-| CSV | Restored; 1,000 rows × 8 columns |
-| Data path | Repository-relative path detection; portable across common notebook working directories |
-| Three-panel visualizations | Figure initialized as 1×2, while code adds 1×3 subplot positions |
+| Dataset CSV | Present at \`src/Data/data.csv\` |
+| EDA notebook | Present as \`src/notebook/EDA_Analysis.ipynb\` |
+| Model notebook | Present as \`src/notebook/Model.ipynb\` |
+| Consolidated report notebook | Added as \`src/notebook/Student_Performance_Report.ipynb\` |
+| Text report | Present as \`src/notebook/Report.txt\` |
+| README | Rewritten to document EDA and machine learning |
+| Dataset paths | Updated to repository-relative lookup in all three notebooks |
+| Model visualization | Updated to plot predictions from the best-scoring model |
+| Project dependencies | \`pyproject.toml\` aligned with notebook dependencies |
+| Git ignore rules | Expanded for Python and Jupyter-generated files |
 
-### Consistency checks
+The notebook files were checked for valid Jupyter JSON structure after upload. The consolidated report notebook contains 31 cells (18 Markdown and 13 code cells).
 
-- The notebook's 1,000×8 description agrees with its saved `df.shape` output.
-- Five categorical and three numerical columns agree with its saved `df.info()` output.
-- The zero-missing and zero-duplicate statements agree with their saved outputs.
-- The subject means and quartiles in this report match the saved `df.describe()` output.
-- The two reading-score counts match the saved printed outputs.
-- Lunch and parental-education findings are retained as qualitative observations, not invented as precise group differences.
-- The README's previous machine-learning prediction description overstated what is present in the committed notebook; the revised README describes the current EDA work.
+## 8. Remaining maintenance items
 
-## 10. Recommendations
+- \`uv.lock\` is currently an empty file. Regenerate it locally with \`uv lock\` after confirming the project environment, then commit the generated lockfile.
+- \`.python-version\` is currently empty. Either populate it with the Python version selected for the project or remove the empty file.
+- No push-triggered GitHub Actions workflow runs were found for the latest commit. Consider adding automated checks after the project is reproducible locally.
+- No \`LICENSE\` file is present. Add one only after choosing the license terms you want.
+- The local \`src/StudentPerformanceProject\` folder shown in the VS Code screenshot was not found as a tracked repository path. Its contents cannot be verified from GitHub.
 
-1. Run all notebook cells to regenerate outputs from the restored CSV.
-2. Replace the absolute local path with a repository-relative path.
-3. Restart the notebook kernel, run all cells, and save fresh outputs.
-4. Correct the three-panel plots to initialize a 1×3 figure.
-5. Add grouped mean, median, and sample-size tables for gender, lunch, parental education, and test preparation.
-6. Use box plots or violin plots alongside histograms for clearer group comparisons.
-7. Avoid causal claims unless supported by an appropriate study design.
+## 9. Recommendations
 
-## 11. Conclusion
+1. Open each notebook and run all cells from top to bottom using the project environment.
+2. Confirm the displayed model metrics after the fresh run and update any presentation material if the values change.
+3. Add cross-validation and residual analysis to evaluate model stability.
+4. Include group sample sizes when comparing average scores by category.
+5. Keep all conclusions descriptive unless a suitable causal study design is used.
 
-The saved analysis shows the highest mean in reading and the lowest in mathematics. It also records descriptive patterns associated with lunch category and parental education, while gender distributions appear broadly similar. These findings provide a useful starting point for further analysis.
+## 10. Conclusion
 
-The dataset is now committed and the notebook path is portable. The notebook outputs were cleared during the fix; rerun all cells to regenerate the charts and saved outputs.
+The repository now contains separate EDA, modelling, and consolidated reporting notebooks, the source CSV, and updated project documentation. The current recorded results favor Linear Regression for predicting mathematics scores. The next priority is to run all notebooks locally, regenerate the empty UV lockfile, and verify the final outputs in the selected Python environment.
