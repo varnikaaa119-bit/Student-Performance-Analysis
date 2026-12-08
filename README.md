@@ -1,5 +1,7 @@
 # Student Performance Analysis
 
+[![Notebook validation](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml)
+
 A data analysis and machine learning project that explores student assessment results and predicts mathematics scores using demographic, learning-related, reading, and writing features.
 
 ## Project overview
@@ -35,6 +37,9 @@ The EDA creates two derived columns:
 
 ```text
 Student-Performance-Analysis/
+├── .github/
+│   └── workflows/
+│       └── notebook-validation.yml
 ├── src/
 │   ├── Data/
 │   │   └── data.csv
