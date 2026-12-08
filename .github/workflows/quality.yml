@@ -1,0 +1,23 @@
+name: Student project checks
+
+on:
+  push:
+    branches: ["main", "audit/cleanup-2026-12-08"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Validate notebooks and dataset
+        run: python -m unittest discover -s tests -v
