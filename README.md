@@ -132,6 +132,16 @@ Open the repository folder in VS Code, select the virtual environment as the Jup
 
 Run the notebook cells from top to bottom. The notebooks use a repository-relative dataset lookup rather than depending on a particular user's computer path.
 
+## Automated integrity checks
+
+Run the standard-library test suite with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The checks validate the three Jupyter notebooks, required project files, and the dataset schema and record count. They do not replace running every notebook cell locally. GitHub Actions runs these checks on pushes to the audit branch and pull requests targeting `main`.
+
 ## Evaluation metrics
 
 - **MAE:** average absolute prediction error; lower is better.
