@@ -21,3 +21,9 @@ artifacts/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Test, lint, and coverage outputs
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
