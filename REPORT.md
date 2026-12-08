@@ -87,7 +87,7 @@ The Model notebook's actual-versus-predicted chart now selects the estimator wit
 | EDA notebook | Present as `src/notebook/EDA_Analysis.ipynb` |
 | Model notebook | Present as `src/notebook/Model.ipynb` |
 | Consolidated report notebook | Added as `src/notebook/Student_Performance_Report.ipynb` |
-| Text report | Present as `src/notebook/Report.txt` |
+| Legacy text report | Removed because it described a different prediction task and duplicated outdated project details |
 | README | Rewritten to document EDA and machine learning |
 | Dataset paths | Updated to repository-relative lookup in all three notebooks |
 | Model visualization | Updated to plot predictions from the best-scoring model |
@@ -100,7 +100,7 @@ The notebook files were checked for valid Jupyter JSON structure after upload. T
 
 - The empty, invalid `uv.lock` placeholder was removed. If you choose to use uv, generate a real lockfile locally with `uv lock` after confirming the project environment.
 - `.python-version` now specifies Python `3.14`, matching the current development environment; confirm that this is the version you want to standardize on for future contributors.
-- No push-triggered GitHub Actions workflow runs were found for the latest commit. Consider adding automated checks after the project is reproducible locally.
+- GitHub Actions now validates notebook JSON structure, required project files, dataset schema, and the 1,000-row record count. These integrity checks do not execute notebook cells.
 - No `LICENSE` file is present. Add one only after choosing the license terms you want.
 - The local `src/StudentPerformanceProject` folder shown in the VS Code screenshot was not found as a tracked repository path. Its contents cannot be verified from GitHub.
 
@@ -114,4 +114,4 @@ The notebook files were checked for valid Jupyter JSON structure after upload. T
 
 ## 10. Conclusion
 
-The repository now contains separate EDA, modelling, and consolidated reporting notebooks, the source CSV, and updated project documentation. The current recorded results favor Linear Regression for predicting mathematics scores. The next priority is to run all notebooks locally, regenerate the empty UV lockfile, and verify the final outputs in the selected Python environment.
+The repository now contains separate EDA, modelling, and consolidated reporting notebooks, the source CSV, and updated project documentation. The current recorded results favor Linear Regression for predicting mathematics scores. The next priority is to run all notebooks locally and verify the final outputs in the selected Python environment.
