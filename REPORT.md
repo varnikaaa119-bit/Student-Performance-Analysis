@@ -98,8 +98,8 @@ The notebook files were checked for valid Jupyter JSON structure after upload. T
 
 ## 8. Remaining maintenance items
 
-- `uv.lock` is currently an empty file. Regenerate it locally with `uv lock` after confirming the project environment, then commit the generated lockfile.
-- `.python-version` is currently empty. Either populate it with the Python version selected for the project or remove the empty file.
+- The empty, invalid `uv.lock` placeholder was removed. If you choose to use uv, generate a real lockfile locally with `uv lock` after confirming the project environment.
+- `.python-version` now specifies Python `3.14`, matching the current development environment; confirm that this is the version you want to standardize on for future contributors.
 - No push-triggered GitHub Actions workflow runs were found for the latest commit. Consider adding automated checks after the project is reproducible locally.
 - No `LICENSE` file is present. Add one only after choosing the license terms you want.
 - The local `src/StudentPerformanceProject` folder shown in the VS Code screenshot was not found as a tracked repository path. Its contents cannot be verified from GitHub.
