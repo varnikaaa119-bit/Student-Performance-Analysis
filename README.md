@@ -1,6 +1,6 @@
 # Student Performance Analysis
 
-[![Notebook validation](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml)\n[![Project integrity](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml)
+[![Project integrity](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml)
 
 A data analysis and machine learning project that explores student assessment results and predicts mathematics scores using demographic, learning-related, reading, and writing features.
 
