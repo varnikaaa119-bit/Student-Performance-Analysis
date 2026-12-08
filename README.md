@@ -1,6 +1,6 @@
 # Student Performance Analysis
 
-[![Notebook validation](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml)
+[![Notebook validation](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/notebook-validation.yml)\n[![Project integrity](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml)
 
 A data analysis and machine learning project that explores student assessment results and predicts mathematics scores using demographic, learning-related, reading, and writing features.
 
@@ -39,7 +39,8 @@ The EDA creates two derived columns:
 Student-Performance-Analysis/
 ├── .github/
 │   └── workflows/
-│       └── notebook-validation.yml
+│       ├── notebook-validation.yml
+│       └── quality.yml
 ├── src/
 │   ├── Data/
 │   │   └── data.csv
@@ -47,7 +48,8 @@ Student-Performance-Analysis/
 │       ├── EDA_Analysis.ipynb
 │       ├── Model.ipynb
 │       ├── Student_Performance_Report.ipynb
-│       └── Report.txt
+├── tests/
+│   └── test_repository_integrity.py
 ├── README.md
 ├── REPORT.md
 ├── requirements.txt
@@ -64,7 +66,7 @@ Student-Performance-Analysis/
 | [Model.ipynb](src/notebook/Model.ipynb) | Preprocessing, train/test split, regression models, metrics, and actual-versus-predicted analysis |
 | [Student_Performance_Report.ipynb](src/notebook/Student_Performance_Report.ipynb) | Consolidated, reproducible project report combining EDA and machine learning |
 
-The text report and detailed repository review are available in [Report.txt](src/notebook/Report.txt) and [REPORT.md](REPORT.md).
+The detailed repository review is available in [REPORT.md](REPORT.md).
 
 ## Key findings recorded during EDA
 
