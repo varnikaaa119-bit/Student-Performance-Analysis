@@ -47,7 +47,6 @@ Student-Performance-Analysis/
 ├── REPORT.md
 ├── requirements.txt
 ├── pyproject.toml
-├── uv.lock
 └── .gitignore
 ```
 
@@ -123,6 +122,8 @@ source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
+
+The project also declares its dependencies in `pyproject.toml`. If you use `uv`, generate a fresh lockfile with `uv lock` and then install with `uv sync`.
 
 ### 4. Open the notebooks
 
