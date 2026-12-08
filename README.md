@@ -1,5 +1,7 @@
 # Student Performance Analysis
 
+[![Project integrity](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/varnikaaa119-bit/Student-Performance-Analysis/actions/workflows/quality.yml)
+
 A data analysis and machine learning project that explores student assessment results and predicts mathematics scores using demographic, learning-related, reading, and writing features.
 
 ## Project overview
@@ -35,6 +37,10 @@ The EDA creates two derived columns:
 
 ```text
 Student-Performance-Analysis/
+├── .github/
+│   └── workflows/
+│       ├── notebook-validation.yml
+│       └── quality.yml
 ├── src/
 │   ├── Data/
 │   │   └── data.csv
@@ -42,12 +48,13 @@ Student-Performance-Analysis/
 │       ├── EDA_Analysis.ipynb
 │       ├── Model.ipynb
 │       ├── Student_Performance_Report.ipynb
-│       └── Report.txt
+├── tests/
+│   └── test_repository_integrity.py
 ├── README.md
 ├── REPORT.md
 ├── requirements.txt
 ├── pyproject.toml
-├── uv.lock
+├── .python-version
 └── .gitignore
 ```
 
@@ -59,7 +66,7 @@ Student-Performance-Analysis/
 | [Model.ipynb](src/notebook/Model.ipynb) | Preprocessing, train/test split, regression models, metrics, and actual-versus-predicted analysis |
 | [Student_Performance_Report.ipynb](src/notebook/Student_Performance_Report.ipynb) | Consolidated, reproducible project report combining EDA and machine learning |
 
-The text report and detailed repository review are available in [Report.txt](src/notebook/Report.txt) and [REPORT.md](REPORT.md).
+The detailed repository review is available in [REPORT.md](REPORT.md).
 
 ## Key findings recorded during EDA
 
@@ -124,11 +131,23 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+The project also declares its dependencies in `pyproject.toml`. If you use `uv`, generate a fresh lockfile with `uv lock` and then install with `uv sync`.
+
 ### 4. Open the notebooks
 
 Open the repository folder in VS Code, select the virtual environment as the Jupyter kernel, and open a notebook under `src/notebook/`.
 
 Run the notebook cells from top to bottom. The notebooks use a repository-relative dataset lookup rather than depending on a particular user's computer path.
+
+## Automated integrity checks
+
+Run the standard-library test suite with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The checks validate the three Jupyter notebooks, required project files, and the dataset schema and record count. They do not replace running every notebook cell locally. GitHub Actions runs these checks on pushes to the audit branch and pull requests targeting `main`.
 
 ## Evaluation metrics
 
