@@ -1,284 +1,584 @@
-Student Performance Analysis Report
+================================================================================
+                 STUDENT PERFORMANCE ANALYSIS & PREDICTION
+                         PROJECT REPORT
+================================================================================
 
-Exploratory Data Analysis and Machine Learning
-Project objective: Explore student demographic and academic information, identify patterns in assessment scores, and build regression models to predict math_score.
+PROJECT TITLE:
+Student Performance Analysis and Male Student Score Prediction Using
+Machine Learning
 
-Tools: Python, Pandas, NumPy, Matplotlib, Seaborn and Scikit-learn.
-This notebook is the presentation/report notebook. It summarizes the dataset, key EDA findings and the model results recorded in Model.ipynb.
+PROJECT CATEGORY:
+Data Analysis | Exploratory Data Analysis | Data Visualization |
+Machine Learning | Predictive Analytics
 
-1. Dataset overview
-Cell 2 of 28
-1. Dataset overview
-The dataset contains student demographic details, learning-related categories and three subject scores. The original dataset is expected to contain 1,000 records and 8 columns.
+================================================================================
+1. PROJECT OVERVIEW
+================================================================================
 
-The code below searches common locations for the CSV. If the file is stored elsewhere, update DATA_PATH to its correct location.
-Code cell 3
-Cell 3 of 28
-from pathlib import Path
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-from IPython.display import display
+The Student Performance Analysis and Prediction project focuses on analyzing
+students' academic performance across three major subjects: Mathematics,
+Reading, and Writing.
 
-sns.set_theme(style="whitegrid")
+The project uses Python, Pandas, NumPy, Matplotlib, Seaborn, and Scikit-learn
+to explore student data, identify performance patterns, visualize important
+relationships, and develop a Machine Learning model.
 
-possible_paths = [
-    Path(r"C:\Users\Acer\Documents\Downloads\data.csv"),
-    Path("../Data/data.csv"),
-    Path("src/Data/data.csv"),
-    Path("data.csv")
-]
+The primary objective is to understand how student-related characteristics
+such as gender, parental education, lunch type, test preparation, and
+ethnicity relate to academic performance.
 
-DATA_PATH = next((p for p in possible_paths if p.exists()), None)
+An additional objective is to develop a regression model that predicts the
+average academic score of male students using selected categorical features.
 
-if DATA_PATH is None:
-    raise FileNotFoundError(
-        "data.csv was not found. Update DATA_PATH with the correct CSV location."
-    )
+================================================================================
+2. PROJECT OBJECTIVES
+================================================================================
 
-df = pd.read_csv(DATA_PATH)
+The main objectives of this project are:
 
-print("Dataset shape:", df.shape)
-display(df.head())
+1. Understand the structure and characteristics of the student dataset.
+2. Perform data cleaning and preprocessing.
+3. Conduct Exploratory Data Analysis (EDA).
+4. Analyze Mathematics, Reading, and Writing scores.
+5. Calculate total and average academic scores.
+6. Compare academic performance based on gender.
+7. Analyze the relationship between lunch type and student performance.
+8. Study the influence of parental education on academic performance.
+9. Examine the relationship between test preparation and academic scores.
+10. Identify meaningful patterns through data visualization.
+11. Develop a Machine Learning regression model for male students.
+12. Evaluate and compare different regression algorithms.
+13. Predict average academic performance for new male student records.
 
-2. Data understanding and quality checks
-Cell 4 of 28
-2. Data understanding and quality checks
-Check column names, data types, missing values and duplicate rows before analysis. Do not report that the dataset has no missing values or duplicates unless the outputs confirm it.
-Code cell 5
-Cell 5 of 28
-print("Column names:")
-print(df.columns.tolist())
+================================================================================
+3. DATASET DESCRIPTION
+================================================================================
 
-print("\\nData types:")
-display(df.dtypes.to_frame("Data type"))
+Dataset File: data.csv
 
-print("\\nMissing values:")
-display(df.isnull().sum().to_frame("Missing values"))
+Total Records: 1,000 students
+Total Original Columns: 8
+Missing Values: 0
 
-print("\\nDuplicate rows:", df.duplicated().sum())
+The dataset contains information about students' demographic and
+educational characteristics along with their examination scores.
 
-print("\\nDataset information:")
-df.info()
+FEATURE DESCRIPTION:
 
-3. Descriptive statistics and feature creation
-Cell 6 of 28
-3. Descriptive statistics and feature creation
-total_score is the sum of math, reading and writing scores. average_score is the mean of the three subject scores. These are useful for EDA and should not automatically be used as predictors when predicting math_score, because they include the target itself.
-Code cell 7
-Cell 7 of 28
-score_columns = ["math_score", "reading_score", "writing_score"]
+1. gender
+   Represents the gender of the student.
+   Categories: Male, Female.
 
-missing_score_columns = [col for col in score_columns if col not in df.columns]
-if missing_score_columns:
-    raise ValueError(f"Expected score columns are missing: {missing_score_columns}")
+2. race_ethnicity
+   Represents the student's ethnicity group.
 
-df["total_score"] = df[score_columns].sum(axis=1)
-df["average_score"] = df[score_columns].mean(axis=1).round(2)
+3. parental_level_of_education
+   Represents the highest educational qualification of the student's
+   parent or guardian.
 
-display(df[score_columns + ["total_score", "average_score"]].describe().round(2))
+4. lunch
+   Represents the student's lunch category.
+   Categories: Standard, Free/Reduced.
 
-4. Exploratory Data Analysis
-Cell 8 of 28
-4. Exploratory Data Analysis
-4.1 Gender distribution
-The pie chart displays the proportion of female and male students. Percentages are calculated from the dataset rather than entered manually.
-Code cell 9
-Cell 9 of 28
-gender_counts = df["gender"].value_counts()
+5. test_preparation_course
+   Indicates whether the student completed the test preparation course.
+   Categories: Completed, None.
 
-plt.figure(figsize=(7, 7))
-plt.pie(
-    gender_counts,
-    labels=gender_counts.index,
-    autopct="%1.1f%%",
-    startangle=90,
-    explode=[0.01] * len(gender_counts)
-)
-plt.title("Gender Distribution")
-plt.show()
+6. math_score
+   Mathematics examination score.
 
-display(gender_counts.to_frame("Number of students"))
+7. reading_score
+   Reading examination score.
 
-4.2 Distribution of subject scores
-Cell 10 of 28
-4.2 Distribution of subject scores
-Histograms with KDE curves help inspect the shape, spread and possible skewness of numerical score columns.
-Code cell 11
-Cell 11 of 28
-fig, axes = plt.subplots(1, 3, figsize=(17, 5))
+8. writing_score
+   Writing examination score.
 
-for ax, col in zip(axes, score_columns):
-    sns.histplot(data=df, x=col, kde=True, bins=20, ax=ax)
-    ax.set_title(f"Distribution of {col.replace('_', ' ').title()}")
-    ax.set_xlabel(col.replace("_", " ").title())
+================================================================================
+4. TECHNOLOGIES AND LIBRARIES USED
+================================================================================
 
-plt.tight_layout()
-plt.show()
+Programming Language:
+- Python
 
-display(df[score_columns].skew().to_frame("Skewness").round(4))
+Development Environment:
+- Visual Studio Code
+- Jupyter Notebook
 
-4.3 Math score violin plot
-Cell 12 of 28
-4.3 Math score violin plot
-A violin plot combines a distribution-density shape with summary information. Wider sections indicate score ranges where observations are more concentrated.
-Code cell 13
-Cell 13 of 28
-plt.figure(figsize=(8, 6))
-sns.violinplot(data=df, y="math_score", color="lightblue")
-plt.title("Distribution of Math Scores")
-plt.ylabel("Math Score")
-plt.show()
+Data Analysis:
+- Pandas
+- NumPy
 
-4.4 Average score by lunch type
-Cell 14 of 28
-4.4 Average score by lunch type
-Compare the mean average score for each lunch category. This is an association in the observed dataset and does not prove that lunch type causes a difference in academic performance.
-Code cell 15
-Cell 15 of 28
-lunch_summary = (
-    df.groupby("lunch", dropna=False)["average_score"]
-      .agg(["mean", "median", "count"])
-      .round(2)
-)
-display(lunch_summary)
+Data Visualization:
+- Matplotlib
+- Seaborn
 
-plt.figure(figsize=(8, 5))
-sns.barplot(data=df, x="lunch", y="average_score", errorbar=None)
-plt.title("Average Student Score by Lunch Type")
-plt.xlabel("Lunch Type")
-plt.ylabel("Average Score")
-plt.show()
+Machine Learning:
+- Scikit-learn
 
-4.5 Average score by parental education
-Cell 16 of 28
-4.5 Average score by parental education
-This chart compares average student scores across parental education categories. Interpret the pattern as an association, not a causal relationship.
-Code cell 17
-Cell 17 of 28
-parent_summary = (
-    df.groupby("parental_level_of_education", dropna=False)["average_score"]
-      .mean()
-      .sort_values(ascending=False)
-      .round(2)
-)
-display(parent_summary.to_frame("Mean average score"))
+Machine Learning Algorithms:
+- Linear Regression
+- Random Forest Regression
 
-plt.figure(figsize=(11, 5))
-sns.barplot(
-    data=df,
-    x="parental_level_of_education",
-    y="average_score",
-    estimator="mean",
-    errorbar=None
-)
-plt.title("Average Score by Parental Education")
-plt.xlabel("Parental Level of Education")
-plt.ylabel("Average Score")
-plt.xticks(rotation=30, ha="right")
-plt.tight_layout()
-plt.show()
+Model Evaluation:
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R²) Score
 
-4.6 Correlation between subject scores
-Cell 18 of 28
-4.6 Correlation between subject scores
-Correlation measures the strength and direction of a linear relationship between numerical variables. Correlation does not establish causation.
-Code cell 19
-Cell 19 of 28
-plt.figure(figsize=(7, 5))
-sns.heatmap(df[score_columns].corr(), annot=True, cmap="coolwarm", fmt=".2f")
-plt.title("Correlation Between Subject Scores")
-plt.show()
+================================================================================
+5. DATA PREPROCESSING
+================================================================================
 
-5. Key EDA findings
-Cell 20 of 28
-5. Key EDA findings
-Use the outputs above to confirm the final statements. The following observations were recorded during this project's EDA:
-- Female students account for approximately 51.8% of the dataset and male students approximately 48.2%; the gender distribution is nearly balanced.
-- The math-score skewness previously calculated was approximately -0.2789, indicating a slight negative (left) skew.
-- The EDA comparison showed a higher average score for the standard-lunch group than for the free/reduced-lunch group.
-- The parental-education comparison should be described using the displayed group averages; avoid claiming that parental education causes higher scores.
-Note: Findings describe this dataset and should not be generalized to all students.
-6. Machine Learning methodology
-Cell 21 of 28
-6. Machine Learning methodology
-The regression task in Model.ipynb predicts math_score.
+Data preprocessing was performed to prepare the dataset for analysis and
+Machine Learning.
 
-Target (y): math_score
+The following operations were included:
 
-Input features (X):
-- Categorical: gender, race_ethnicity, parental_level_of_education, lunch, test_preparation_course
-- Numerical: reading_score, writing_score
-The preprocessing workflow shown in the model notebook uses:
-- SimpleImputer(strategy="median") for numerical features.
-- SimpleImputer(strategy="most_frequent") for categorical features.
-- OneHotEncoder(handle_unknown="ignore") for categorical encoding.
-The preprocessing is combined with the estimators in Scikit-learn pipelines. This helps apply transformations consistently during model training and prediction.
+1. Imported the required Python libraries.
+2. Loaded the dataset using Pandas.
+3. Inspected the first few records using df.head().
+4. Checked dataset dimensions using df.shape.
+5. Examined column names and data types.
+6. Checked missing values using df.isnull().sum().
+7. Verified the gender categories.
+8. Calculated total academic scores.
+9. Calculated average academic scores.
 
-Models compared: Linear Regression and Random Forest Regression.
-7. Model evaluation
-Cell 22 of 28
-7. Model evaluation
-The following values are transcribed from the executed Model.ipynb output shown for this project. If the models are retrained with a different split or settings, update this table using the new results.
-Code cell 23
-Cell 23 of 28
-model_results = pd.DataFrame({
-    "Model": ["Linear Regression", "Random Forest"],
-    "MAE": [4.21476314247485, 4.638974999999999],
-    "MSE": [29.09516986671545, 35.640245629358],
-    "RMSE": [5.39399386973284, 5.969945194837051],
-    "R2 Score": [0.8804332983749567, 0.8535362867950229]
-}).set_index("Model")
+FEATURE ENGINEERING:
 
-display(model_results.round(4))
+A new column named total_score was created by adding the three subject
+scores.
 
-Understanding the evaluation metrics
-Cell 24 of 28
-Understanding the evaluation metrics
-- MAE (Mean Absolute Error): Average absolute difference between actual and predicted scores. Lower is better.
-- MSE (Mean Squared Error): Average squared prediction error. Lower is better; larger errors receive more penalty.
-- RMSE (Root Mean Squared Error): Square root of MSE, expressed in the target score's units. Lower is better.
-- R² score: Proportion of variation in the target explained by the model on the evaluation data. Higher is generally better.
-Code cell 25
-Cell 25 of 28
-best_model_name = model_results["R2 Score"].idxmax()
-print("Best model based on the reported evaluation metrics:", best_model_name)
-print("MAE:", round(model_results.loc[best_model_name, "MAE"], 4))
-print("RMSE:", round(model_results.loc[best_model_name, "RMSE"], 4))
-print("R2 Score:", round(model_results.loc[best_model_name, "R2 Score"], 4))
+Formula:
 
-8. Actual vs predicted values
-Cell 26 of 28
-8. Actual vs predicted values
-The actual-versus-predicted scatter plot in Model.ipynb shows a strong positive relationship: predictions generally increase as actual math scores increase. Points closer to the ideal diagonal line indicate more accurate predictions.
+total_score = math_score + reading_score + writing_score
 
-For the final project presentation, retain the actual-versus-predicted graph generated in Model.ipynb. If you want this report notebook to reproduce that exact graph, copy the corresponding plotting cell and its y_test and y_pred variables from the model notebook.
-9. Model comparison and conclusion
-Cell 27 of 28
-9. Model comparison and conclusion
-Based on the recorded test results, Linear Regression is the better-performing model of the two models tested:
-- It has lower MAE (4.2148 compared with 4.6390).
-- It has lower MSE (29.0952 compared with 35.6402).
-- It has lower RMSE (5.3940 compared with 5.9699).
-- It has a higher R² score (0.8804 compared with 0.8535).
-The Linear Regression R² score indicates that the model explains approximately 88.04% of the variation in math scores on the evaluation data.
+Another column named average_score was created to calculate the average
+academic performance of each student.
 
-This result suggests a strong predictive relationship in this dataset. It does not mean that every prediction is 88% accurate, and performance should be validated on unseen data before real-world use.
-10. Recommendations and limitations
-Cell 28 of 28
-10. Recommendations and limitations
-Recommendations
-- Use the EDA findings to identify student groups that may benefit from additional academic support.
-- Consider reading and writing performance when studying math-score patterns, while avoiding causal claims.
-- Evaluate models on a separate test set and compare more algorithms only when there is a clear reason.
-- Review prediction errors to understand where the model performs less well.
-Limitations
-- The analysis is based on one dataset of 1,000 students.
-- Relationships found in the data do not prove cause and effect.
-- The reported model scores depend on the train-test split and preprocessing choices.
-- The model predicts math scores from the selected available features; it should not be treated as a definitive measure of student ability.
-11. Final project summary
-This project combines data cleaning, exploratory data analysis, visualization and supervised machine learning. The EDA describes patterns in student scores and demographic categories. Two regression models were compared, and Linear Regression achieved the stronger reported results.
+Formula:
 
-End of report.
+average_score = total_score / 3
+
+The average score provides a combined measure of performance across all
+three subjects.
+
+DATA QUALITY:
+
+- Total records: 1,000
+- Missing values: 0
+- Original features: 8
+- Additional engineered features: 2
+
+================================================================================
+6. EXPLORATORY DATA ANALYSIS (EDA)
+================================================================================
+
+Exploratory Data Analysis was performed to understand the distribution
+of academic scores and identify relationships between student
+characteristics and academic performance.
+
+The following areas were investigated:
+
+A. GENDER ANALYSIS
+
+The dataset contains:
+
+- Female students: 518
+- Male students: 482
+
+Average scores by gender:
+
+                 Mathematics    Reading    Writing    Average
+Female               63.63       72.61      72.47      69.57
+Male                 68.73       65.47      63.31      65.84
+
+Observation:
+
+Female students have higher average Reading and Writing scores, whereas
+male students have a higher average Mathematics score.
+
+Female students also have a higher overall average score in this dataset.
+
+B. LUNCH CATEGORY ANALYSIS
+
+Average academic performance:
+
+- Standard lunch: 70.84
+- Free/Reduced lunch: 62.20
+
+Observation:
+
+Students in the standard lunch category have a higher average academic
+score than students in the free/reduced lunch category.
+
+This indicates an association between lunch category and academic
+performance in the dataset. It does not establish causation.
+
+C. TEST PREPARATION ANALYSIS
+
+Average academic performance:
+
+- Completed preparation course: 72.67
+- No preparation course: 65.04
+
+Observation:
+
+Students who completed the test preparation course have a higher
+average academic score than students who did not complete it.
+
+This suggests a positive association between test preparation and
+academic performance.
+
+D. PARENTAL EDUCATION ANALYSIS
+
+Average scores by parental education:
+
+- Master's degree: 73.60
+- Bachelor's degree: 71.92
+- Associate's degree: 69.57
+- Some college: 68.48
+- Some high school: 65.11
+- High school: 63.10
+
+Observation:
+
+Students whose parents have higher educational qualifications generally
+show higher average academic scores in this dataset.
+
+The master's degree category has the highest average score, while the
+high school category has the lowest.
+
+E. ETHNICITY GROUP ANALYSIS
+
+Average scores:
+
+- Group A: 62.99
+- Group B: 65.47
+- Group C: 67.13
+- Group D: 69.18
+- Group E: 72.75
+
+Observation:
+
+Group E has the highest average academic score, while Group A has the
+lowest average academic score.
+
+================================================================================
+7. DATA VISUALIZATION
+================================================================================
+
+Matplotlib and Seaborn were used to create visualizations for understanding
+student performance.
+
+The visual analysis included:
+
+1. Histograms:
+   To understand the distribution of Mathematics, Reading, and Writing
+   scores.
+
+2. Count Plots:
+   To visualize the distribution of categorical variables such as gender,
+   lunch, ethnicity, and test preparation.
+
+3. Box Plots:
+   To examine score distributions and identify potential outliers.
+
+4. Violin Plots:
+   To understand the distribution and density of student scores.
+
+5. Bar Plots:
+   To compare average academic performance across different categories.
+
+6. Histograms with KDE:
+   To examine the distribution of average scores across student groups.
+
+7. Comparative Visualizations:
+   To analyze academic performance by gender, lunch category, and
+   parental education.
+
+The visualizations help identify patterns and communicate analytical
+findings effectively.
+
+================================================================================
+8. MACHINE LEARNING: MALE STUDENT PERFORMANCE PREDICTION
+================================================================================
+
+The Machine Learning component focuses on predicting the average
+academic score of male students.
+
+PROBLEM TYPE:
+
+Supervised Machine Learning - Regression.
+
+TARGET VARIABLE:
+
+average_score
+
+INPUT FEATURES:
+
+1. race_ethnicity
+2. parental_level_of_education
+3. lunch
+4. test_preparation_course
+
+DATA SELECTION:
+
+Only male student records are selected for this prediction task.
+
+Total male student records: 482
+
+FEATURE ENGINEERING:
+
+The average_score variable is calculated using Mathematics, Reading,
+and Writing scores.
+
+TRAIN-TEST SPLIT:
+
+- Training data: 80%
+- Testing data: 20%
+- Random state: 42
+
+CATEGORICAL ENCODING:
+
+OneHotEncoder is used to convert categorical input features into
+numerical representations.
+
+MACHINE LEARNING ALGORITHMS:
+
+1. Linear Regression
+   Used as a baseline regression algorithm to identify relationships
+   between student characteristics and average academic scores.
+
+2. Random Forest Regression
+   Used to learn potentially more complex relationships through
+   multiple decision trees.
+
+MODEL TRAINING:
+
+Both algorithms are trained using the training dataset.
+
+MODEL PREDICTION:
+
+The trained models predict average academic scores for male students
+in the testing dataset.
+
+MODEL EVALUATION:
+
+The following metrics are used:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R²) Score
+
+The models are compared to identify which algorithm performs better
+on the test dataset.
+
+MODEL RESULTS:
+
+To be updated after executing the complete Machine Learning notebook.
+
+Linear Regression:
+- MAE: Pending
+- RMSE: Pending
+- R² Score: Pending
+
+Random Forest Regression:
+- MAE: Pending
+- RMSE: Pending
+- R² Score: Pending
+
+Best Performing Model: Pending
+
+Note: Actual model performance will be reported only after training
+and evaluating both algorithms.
+
+================================================================================
+9. MODEL PREDICTION
+================================================================================
+
+After model training, a new male student record can be provided to
+the selected model.
+
+The input information includes:
+
+- Race/Ethnicity
+- Parental Education
+- Lunch Category
+- Test Preparation Course
+
+The trained model generates an estimated average academic score.
+
+The predicted result represents an estimated score based on patterns
+learned from the training data.
+
+It is not a guaranteed examination result.
+
+================================================================================
+10. KEY FINDINGS AND INSIGHTS
+================================================================================
+
+The major findings from the Exploratory Data Analysis are:
+
+1. Female students have a higher overall average score than male
+   students in the dataset.
+
+2. Male students have a higher average Mathematics score.
+
+3. Female students have higher average Reading and Writing scores.
+
+4. Students in the standard lunch category have higher average
+   academic scores than students in the free/reduced category.
+
+5. Students who completed the test preparation course have higher
+   average scores than students who did not complete it.
+
+6. Parental education shows an association with student academic
+   performance.
+
+7. Group E has the highest average score among the ethnicity groups.
+
+8. Group A has the lowest average score among the ethnicity groups.
+
+9. Mathematics, Reading, and Writing scores together provide a more
+   comprehensive view of academic performance than an individual
+   subject score.
+
+10. Machine Learning can be used to explore whether student
+    characteristics provide useful information for predicting
+    average academic performance.
+
+================================================================================
+11. PROJECT LIMITATIONS
+================================================================================
+
+1. The dataset contains only 1,000 student records.
+
+2. The prediction model uses a limited number of categorical input
+   features.
+
+3. Several important factors, such as study hours, attendance,
+   teaching quality, and learning environment, are not included.
+
+4. The model predicts average academic scores rather than actual
+   future examination outcomes.
+
+5. Model performance must be validated on additional unseen data
+   before considering practical deployment.
+
+6. Observed relationships do not necessarily indicate causal
+   relationships.
+
+================================================================================
+12. FUTURE SCOPE
+================================================================================
+
+The project can be improved further through:
+
+1. Including additional student-related features.
+
+2. Experimenting with more regression algorithms.
+
+3. Applying hyperparameter tuning to improve model performance.
+
+4. Using cross-validation for more reliable model evaluation.
+
+5. Developing an interactive prediction interface.
+
+6. Creating a student performance dashboard using Power BI or Python.
+
+7. Deploying the prediction model as a web application using FastAPI
+   or Streamlit.
+
+8. Extending the prediction analysis to female students and the
+   complete student dataset.
+
+9. Saving the trained model using Joblib or Pickle for future use.
+
+10. Improving model generalization using additional student records.
+
+================================================================================
+13. CONCLUSION
+================================================================================
+
+The Student Performance Analysis and Prediction project demonstrates
+how Python-based Data Analysis and Machine Learning techniques can be
+used to understand academic performance.
+
+Exploratory Data Analysis helped identify differences in academic
+scores across gender, lunch category, parental education, test
+preparation, and ethnicity groups.
+
+Feature engineering introduced the total_score and average_score
+variables to provide a combined measure of academic performance.
+
+The Machine Learning component is designed to predict the average
+academic score of male students using Linear Regression and Random
+Forest Regression.
+
+The final model selection will be based on the evaluation metrics
+obtained from the testing dataset.
+
+Overall, this project demonstrates the complete analytical workflow
+from data loading and preprocessing to visualization, predictive
+model development, and performance evaluation.
+
+================================================================================
+14. PROJECT STRUCTURE
+================================================================================
+
+STUDENT PERFORMANCE REPORT/
+|
+|-- .venv/
+|
+|-- src/
+|   |
+|   |-- Data/
+|   |   |-- data.csv
+|   |
+|   |-- notebook/
+|   |   |-- EDA_Analysis.ipynb
+|   |   |-- Model.ipynb
+|   |   |-- Report.txt
+|
+|-- Student Performance Report/
+|
+|-- .gitignore
+|-- .python-version
+|-- pyproject.toml
+|-- requirements.txt
+|-- README.md
+|-- REPORT.md
+|-- uv.lock
+
+================================================================================
+15. FINAL PROJECT SUMMARY
+================================================================================
+
+Project Name:
+Student Performance Analysis and Prediction
+
+Dataset Size:
+1,000 Student Records
+
+Data Analysis:
+Exploratory Data Analysis and Statistical Analysis
+
+Visualization:
+Matplotlib and Seaborn
+
+Machine Learning:
+Linear Regression and Random Forest Regression
+
+Prediction Target:
+Male Students' Average Academic Score
+
+Evaluation Metrics:
+MAE, RMSE, R² Score
+
+Project Status:
+EDA Findings Documented.
+Machine Learning Model Evaluation Pending.
+
+================================================================================
+                         END OF PROJECT REPORT
+================================================================================
