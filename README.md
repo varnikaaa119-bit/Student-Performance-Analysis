@@ -47,6 +47,7 @@ Student-Performance-Analysis/
 ├── REPORT.md
 ├── requirements.txt
 ├── pyproject.toml
+├── .python-version
 └── .gitignore
 ```
 
